@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语教学 - 一年级到六年级点读 + 日常对话</title>
+<meta name="description" content="小学生英语教学：一年级到六年级一点一点加深，日常对话点哪个读哪个，听音小测验，免费不用注册。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#111}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#555;font-size:14px}
+main{max-width:920px;margin:18px auto;padding:0 12px 40px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:10px 18px;font-size:16px;cursor:pointer}
+.tabs button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.label{font-weight:700;margin:16px 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid #d1d5db;background:#fff;border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer}
+.opts button.on{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;font-weight:700}
+input[type=text]{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:12px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer}
+.btn.green{background:#16a34a}
+.btn.ghost{background:#fff;color:#111;border:1px solid #d1d5db}
+.check{font-size:15px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.check input{width:18px;height:18px}
+.tip{color:#555;font-size:14px;line-height:1.6;margin-top:12px}
+.panel{display:none}.panel.on{display:block}
+/* A4 纸面 */
+.sheet{background:#fff;border:1px solid #ddd;border-radius:6px;padding:34px 40px;margin:0 auto 16px;max-width:820px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sheet h2{text-align:center;margin:0 0 6px;font-size:24px;letter-spacing:2px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#333;font-size:15px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:18px}
+.meta span{white-space:nowrap}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;font-size:21px}
+.qgrid .q{white-space:nowrap}
+.qgrid .no{color:#888;font-size:14px;margin-right:4px}
+.ansgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 12px;font-size:17px}
+.zrow{display:grid;grid-template-columns:repeat(8,1fr);gap:0;margin-bottom:14px}
+.cell{aspect-ratio:1;border:1px solid #999;margin-left:-1px;position:relative;display:grid;place-items:center;font-size:44px;line-height:1;font-family:"KaiTi","STKaiti","PingFang SC",serif}
+.cell:first-child{margin-left:0}
+.cell::before,.cell::after{content:"";position:absolute;background:transparent}
+.cell::before{left:50%;top:0;bottom:0;border-left:1px dashed #ccc}
+.cell::after{top:50%;left:0;right:0;border-top:1px dashed #ccc}
+.cell span{position:relative;z-index:1}
+.cell.trace span{color:#c9c9c9}
+.pygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 14px;font-size:26px;text-align:center}
+.pygrid .py{border-bottom:1px solid #bbb;padding:8px 0 4px;font-family:Georgia,serif}
+.pygrid .py.trace{color:#c9c9c9}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.wcard{border:1px solid #d1d5db;background:#fff;border-radius:12px;padding:14px 6px;text-align:center;cursor:pointer;font-family:inherit}
+.wcard:active{background:#dbeafe}
+.wcard .en{display:block;font-size:24px;font-weight:700}
+.wcard .zh{display:block;color:#555;font-size:14px;margin-top:4px}
+.wcard .spk{display:block;color:#2563eb;font-size:13px;margin-top:6px}
+.enrow{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #ddd;padding:13px 2px;font-size:22px}
+.enrow .w{font-weight:700;min-width:170px}
+.enrow .w.trace{color:#c9c9c9;font-weight:400}
+.enrow .z{color:#555;font-size:16px;min-width:70px}
+.enrow .line{flex:1;border-bottom:1px dashed #bbb;height:1em}
+@media(max-width:640px){.wgrid{grid-template-columns:repeat(3,1fr)}.wcard .en{font-size:20px}.enrow{font-size:18px}.enrow .w{min-width:120px}}
+footer{text-align:center;color:#777;font-size:14px;padding:10px 16px 28px}
+a{color:#2563eb}
+@media(max-width:640px){
+ .sheet{padding:22px 16px}
+ .qgrid{grid-template-columns:repeat(3,1fr);font-size:19px;gap:18px 10px}
+ .cell{font-size:30px}
+ .pygrid{grid-template-columns:repeat(4,1fr);font-size:22px}
+}
+@media print{
+ body{background:#fff}
+ header,.card,footer,.noprint{display:none!important}
+ main{margin:0;padding:0;max-width:none}
+ .sheet{border:0;box-shadow:none;border-radius:0;max-width:none;margin:0;padding:10mm 12mm;page-break-after:always}
+ .sheet:last-child{page-break-after:auto}
+ @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🔊 英语教学</h1>
+<p>一年级到六年级，一点一点加深 · 日常对话 · 点哪个读哪个</p>
+</header>
+<main>
+<div class="card">
+  <div class="label">学法</div>
+  <div class="opts" id="enMode">
+    <button data-v="free" class="on">自由练习</button>
+    <button data-v="lesson">课程闯关 ⭐</button>
+  </div>
+  <div id="lessonBox"></div>
+  <div class="label">先选年级，从一年级一点一点加深</div>
+  <div class="opts" id="enGrade"></div>
+  <div class="label">再选内容，点哪个读哪个</div>
+  <div class="opts" id="enType"></div>
+  <div class="wgrid" id="enCards"></div>
+  <div class="row">
+    <button class="btn" id="enPlayAll">🔊 全部连读</button>
+    <button class="btn" id="quizStart">🎧 听音小测验</button>
+    <button class="btn green" onclick="window.print()">🖨 打印抄写页</button>
+    <label class="check"><input type="checkbox" id="enSlow"> 慢速朗读</label>
+  </div>
+  <div id="quizBox"></div>
+  <div class="tip">点卡片就出声跟读；「全部连读」从头读到尾；小测验听声音选意思。下面纸面可打印抄写。</div>
+</div>
+<div id="sheets"></div>
+</main>
+<footer>英语教学 · 免费，不用注册</footer>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+function today(){var d=new Date();return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"}
+function metaHtml(){return '<div class="meta"><span>姓名：＿＿＿＿</span><span>日期：'+today()+'</span><span>用时：＿＿分＿＿秒</span><span>得分：＿＿＿＿</span></div>'}
+/* ---------- 英文（按年级加深 + 日常对话） ---------- */
+var ENGRADES=[
+ {name:'一年级',cats:[
+  {title:'字母表',items:[['Aa','apple 苹果'],['Bb','banana 香蕉'],['Cc','cat 猫'],['Dd','dog 狗'],['Ee','egg 鸡蛋'],['Ff','fish 鱼'],['Gg','grape 葡萄'],['Hh','hat 帽子'],['Ii','ice 冰'],['Jj','juice 果汁'],['Kk','kite 风筝'],['Ll','lion 狮子'],['Mm','monkey 猴子'],['Nn','nose 鼻子'],['Oo','orange 橙子'],['Pp','pig 猪'],['Qq','queen 王后'],['Rr','rabbit 兔子'],['Ss','sun 太阳'],['Tt','tiger 老虎'],['Uu','umbrella 雨伞'],['Vv','violin 小提琴'],['Ww','water 水'],['Xx','box 盒子'],['Yy','yellow 黄色'],['Zz','zoo 动物园']]},
+  {title:'颜色',items:[['red','红色'],['blue','蓝色'],['green','绿色'],['yellow','黄色'],['black','黑色'],['white','白色'],['pink','粉色'],['purple','紫色'],['orange','橙色'],['brown','棕色']]},
+  {title:'数字1-10',items:[['one','1'],['two','2'],['three','3'],['four','4'],['five','5'],['six','6'],['seven','7'],['eight','8'],['nine','9'],['ten','10']]},
+  {title:'动物',items:[['cat','猫'],['dog','狗'],['bird','鸟'],['fish','鱼'],['rabbit','兔子'],['pig','猪'],['duck','鸭子'],['cow','奶牛'],['horse','马'],['sheep','绵羊'],['chicken','鸡'],['frog','青蛙']]}
+ ]},
+ {name:'二年级',cats:[
+  {title:'身体部位',items:[['head','头'],['eye','眼睛'],['ear','耳朵'],['nose','鼻子'],['mouth','嘴'],['hand','手'],['arm','手臂'],['leg','腿'],['foot','脚'],['hair','头发']]},
+  {title:'食物水果',items:[['apple','苹果'],['banana','香蕉'],['orange','橙子'],['pear','梨'],['grape','葡萄'],['bread','面包'],['rice','米饭'],['milk','牛奶'],['egg','鸡蛋'],['cake','蛋糕']]},
+  {title:'家人',items:[['father','爸爸'],['mother','妈妈'],['brother','哥哥/弟弟'],['sister','姐姐/妹妹'],['grandpa','爷爷'],['grandma','奶奶'],['family','家庭'],['baby','宝宝']]},
+  {title:'学校用品',items:[['book','书'],['pen','钢笔'],['pencil','铅笔'],['ruler','尺子'],['bag','书包'],['desk','课桌'],['chair','椅子'],['school','学校']]}
+ ]},
+ {name:'三年级',cats:[
+  {title:'星期',items:[['Monday','星期一'],['Tuesday','星期二'],['Wednesday','星期三'],['Thursday','星期四'],['Friday','星期五'],['Saturday','星期六'],['Sunday','星期日'],['today','今天']]},
+  {title:'天气',items:[['sunny','晴天'],['rainy','下雨'],['cloudy','多云'],['windy','刮风'],['snowy','下雪'],['hot','热'],['cold','冷'],['warm','暖和']]},
+  {title:'动作',items:[['run','跑'],['jump','跳'],['swim','游泳'],['sing','唱歌'],['dance','跳舞'],['read','读书'],['write','写字'],['draw','画画'],['play','玩'],['sleep','睡觉']]},
+  {title:'简单句',items:[['I like apples.','我喜欢苹果'],['I can swim.','我会游泳'],['She is my friend.','她是我的朋友'],['This is a cat.','这是一只猫'],['I have a book.','我有一本书'],['It is sunny today.','今天是晴天']]}
+ ]},
+ {name:'四年级',cats:[
+  {title:'时间',items:[['morning','早上'],['afternoon','下午'],['evening','晚上'],['o\'clock','……点钟'],['half past seven','七点半'],['get up','起床'],['go to school','去上学'],['go home','回家']]},
+  {title:'地方',items:[['home','家'],['school','学校'],['park','公园'],['zoo','动物园'],['shop','商店'],['hospital','医院'],['library','图书馆'],['farm','农场']]},
+  {title:'日常活动句',items:[['I get up at seven.','我七点起床'],['I go to school by bus.','我坐公交上学'],['I do my homework after school.','我放学后做作业'],['We play football in the park.','我们在公园踢足球'],['My mother cooks dinner.','妈妈做晚饭']]},
+  {title:'对话：在学校',dialog:true,items:[['A: Good morning, teacher.','老师，早上好'],['B: Good morning, class.','同学们，早上好'],['A: May I come in?','我可以进来吗'],['B: Yes, please.','请进'],['A: Thank you.','谢谢您']]}
+ ]},
+ {name:'五年级',cats:[
+  {title:'比较',items:[['bigger','更大'],['smaller','更小'],['taller','更高'],['shorter','更矮'],['faster','更快'],['slower','更慢'],['better','更好'],['best','最好']]},
+  {title:'比较句',items:[['The elephant is bigger than the dog.','大象比狗大'],['Tom is taller than me.','汤姆比我高'],['This book is better than that one.','这本书比那本好']]},
+  {title:'昨天做了什么',items:[['I played football yesterday.','我昨天踢了足球'],['She watched TV last night.','她昨晚看了电视'],['We visited the zoo on Sunday.','我们星期天去了动物园'],['He did his homework.','他做了作业']]},
+  {title:'对话：买东西',dialog:true,items:[['A: Can I help you?','您需要什么'],['B: I want some apples.','我想要一些苹果'],['A: How many?','要几个'],['B: Five, please. How much?','五个，多少钱'],['A: Ten yuan.','十块钱'],['B: Here you are.','给你']]}
+ ]},
+ {name:'六年级',cats:[
+  {title:'短文：我的周末',dialog:true,items:[['Last weekend, I went to the park with my family.','上周末我和家人去了公园'],['The weather was sunny and warm.','天气晴朗暖和'],['We played games and had a picnic.','我们玩游戏、野餐'],['I was very happy.','我非常开心']]},
+  {title:'短文：我的学校',dialog:true,items:[['My school is big and beautiful.','我的学校又大又漂亮'],['There are many trees and flowers.','有很多树和花'],['I study Chinese, maths and English.','我学语文、数学和英语'],['I love my school.','我爱我的学校']]},
+  {title:'对话：问路',dialog:true,items:[['A: Excuse me, where is the library?','打扰一下，图书馆在哪'],['B: Go straight and turn left.','直走然后左转'],['A: Is it far?','远吗'],['B: No, it is near the school.','不远，就在学校旁边'],['A: Thank you very much.','非常感谢']]},
+  {title:'对话：打电话',dialog:true,items:[['A: Hello, this is Tom.','你好，我是汤姆'],['B: Hi Tom, this is Mary.','你好汤姆，我是玛丽'],['A: Shall we play tomorrow?','我们明天一起玩吗'],['B: Good idea. See you at nine.','好主意，九点见']]}
+ ]},
+ {name:'日常对话',cats:[
+  {title:'打招呼',dialog:true,items:[['A: Hello!','你好'],['B: Hi! How are you?','你好，你好吗'],['A: I am fine, thank you. And you?','我很好，谢谢，你呢'],['B: I am fine too.','我也很好'],['A: Nice to meet you.','很高兴认识你'],['B: Nice to meet you too.','我也很高兴认识你']]},
+  {title:'吃饭',dialog:true,items:[['A: What would you like to eat?','你想吃什么'],['B: I would like some rice and fish.','我想吃米饭和鱼'],['A: Would you like some juice?','你想喝果汁吗'],['B: Yes, please.','好的，谢谢'],['A: Here you are.','给你']]},
+  {title:'买东西',dialog:true,items:[['A: Can I help you?','您需要什么'],['B: I want a pen.','我想要一支钢笔'],['A: How about this blue one?','这支蓝色的怎么样'],['B: It is nice. How much is it?','很好，多少钱'],['A: Five yuan.','五块钱']]},
+  {title:'问路',dialog:true,items:[['A: Excuse me, where is the zoo?','打扰一下，动物园在哪'],['B: Turn right at the park.','在公园处右转'],['A: Thank you.','谢谢'],['B: You are welcome.','不客气']]},
+  {title:'看医生',dialog:true,items:[['A: What is wrong?','你怎么了'],['B: I have a headache.','我头疼'],['A: Drink more water and have a rest.','多喝水，好好休息'],['B: Thank you, doctor.','谢谢医生']]},
+  {title:'告别',dialog:true,items:[['A: It is late. I must go home.','很晚了，我得回家了'],['B: OK. See you tomorrow.','好的，明天见'],['A: Goodbye!','再见'],['B: Bye!','再见']]}
+ ]}
+];
+var enGrade=0,enCat=0;
+function speakEn(t,add){
+  var slow=$('enSlow').checked;
+  if(window.AndroidPrint&&AndroidPrint.speak){
+    if(add&&AndroidPrint.speakAdd)AndroidPrint.speakAdd(t,slow?1:0);
+    else AndroidPrint.speak(t,slow?1:0);
+    return;
+  }
+  if('speechSynthesis' in window){
+    if(!add)speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?0.6:0.85;
+    var vs=speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.indexOf('en')===0){u.voice=vs[i];break}}
+    speechSynthesis.speak(u);
+  }
+}
+function sayText(cat,it){
+  if(cat.title==='字母表')return it[0].charAt(0)+'. '+it[1].split(' ')[0];
+  return it[0].replace(/^[AB]: /,'');
+}
+function genEn(){
+  var gb=$('enGrade');gb.innerHTML='';
+  ENGRADES.forEach(function(g,i){
+    var b=document.createElement('button');b.textContent=g.name;
+    if(i===enGrade)b.className='on';
+    b.addEventListener('click',function(){enGrade=i;enCat=0;genEn()});
+    gb.appendChild(b);
+  });
+  var grade=ENGRADES[enGrade];
+  if(enCat>=grade.cats.length)enCat=0;
+  var cb=$('enType');cb.innerHTML='';
+  grade.cats.forEach(function(c,i){
+    var b=document.createElement('button');b.textContent=c.title;
+    if(i===enCat)b.className='on';
+    b.addEventListener('click',function(){enCat=i;genEn()});
+    cb.appendChild(b);
+  });
+  var cat=grade.cats[enCat];
+  var cards='';
+  cat.items.forEach(function(it){
+    cards+='<button class="wcard" data-say="'+sayText(cat,it).replace(/"/g,'')+'"><span class="en">'+it[0]+'</span><span class="zh">'+it[1]+'</span><span class="spk">🔊 点我读</span></button>';
+  });
+  $('enCards').innerHTML=cards;
+  $('enCards').querySelectorAll('.wcard').forEach(function(c){
+    c.addEventListener('click',function(){speakEn(c.dataset.say,false)});
+  });
+  var html='<div class="sheet"><h2>英文练习 · '+grade.name+' · '+cat.title+'</h2>'+metaHtml();
+  cat.items.forEach(function(it){
+    html+='<div class="enrow"><span class="w">'+it[0]+'</span><span class="z">'+it[1]+'</span><span class="w trace">'+it[0]+'</span><span class="line"></span></div>';
+  });
+  html+='</div>';
+  $('sheets').innerHTML=html;
+}
+$('enPlayAll').addEventListener('click',function(){
+  var cat=ENGRADES[enGrade].cats[enCat];
+  cat.items.forEach(function(it,i){speakEn(sayText(cat,it),i>0)});
+});
+
+
+
+/* ---------- 听音小测验 ---------- */
+var quizScore=0,quizTotal=0,quizAnswer=null;
+function startQuiz(){
+  var cat=ENGRADES[enGrade].cats[enCat];
+  var items=cat.items.filter(function(it){return it[1]});
+  if(items.length<4){$('quizBox').innerHTML='<div class="tip">这一类太少，换一类测验。</div>';return}
+  var target=items[Math.floor(Math.random()*items.length)];
+  quizAnswer=target;
+  var opts=[target];
+  while(opts.length<4){
+    var c=items[Math.floor(Math.random()*items.length)];
+    if(opts.indexOf(c)<0)opts.push(c);
+  }
+  opts.sort(function(){return Math.random()-0.5});
+  var html='<div class="label">听一听，选出意思（得分 '+quizScore+' / '+quizTotal+'）</div>';
+  html+='<div class="row"><button class="btn" id="quizPlay">🔊 再听一遍</button></div><div class="wgrid">';
+  opts.forEach(function(o){
+    html+='<button class="wcard quizopt" data-zh="'+o[1].replace(/"/g,'')+'"><span class="en" style="font-size:19px">'+o[1].replace(/^[A-Za-z][A-Za-z ]+ /,'')+'</span></button>';
+  });
+  html+='</div><div class="tip" id="quizTip"></div>';
+  $('quizBox').innerHTML=html;
+  $('quizPlay').addEventListener('click',function(){speakEn(sayText(cat,target),false)});
+  $('quizBox').querySelectorAll('.quizopt').forEach(function(b){
+    b.addEventListener('click',function(){
+      quizTotal++;
+      if(b.dataset.zh===target[1]){quizScore++;$('quizTip').textContent='✅ 答对了！'+target[0]+' = '+target[1];b.style.background='#dcfce7'}
+      else{$('quizTip').textContent='❌ 不对，正确答案：'+target[0]+' = '+target[1];b.style.background='#fee2e2'}
+      setTimeout(startQuiz,1600);
+    });
+  });
+  speakEn(sayText(cat,target),false);
+}
+$('quizStart').addEventListener('click',startQuiz);
+
+/* ---------- 课程闯关 ---------- */
+var enMode='free';
+function doneSet(){try{return JSON.parse(localStorage.getItem('englishDone')||'{}')}catch(e){return{}}}
+function markDone(k){var d=doneSet();d[k]=1;try{localStorage.setItem('englishDone',JSON.stringify(d))}catch(e){}}
+function renderLessons(){
+  var box=$('lessonBox');
+  if(enMode!=='lesson'){box.innerHTML='';return}
+  var grade=ENGRADES[enGrade],done=doneSet();
+  var html='<div class="label">'+grade.name+'课程，一课一课学，测验过关得星星</div><div class="opts">';
+  grade.cats.forEach(function(c,i){
+    html+='<button data-lesson="'+i+'"'+(i===enCat?' class="on"':'')+'>第'+(i+1)+'课 '+c.title+(done[enGrade+'-'+i]?' ⭐':'')+'</button>';
+  });
+  html+='</div><div class="tip">学法：① 点下面卡片跟读 ② 点「全部连读」听一遍 ③ 点下面按钮做5题测验，答对4题过关。</div>';
+  html+='<div class="row"><button class="btn" id="lessonQuizBtn">开始本课测验（共5题，一题一题做）</button></div><div id="lessonQuizBox"></div>';
+  box.innerHTML=html;
+  box.querySelectorAll('[data-lesson]').forEach(function(b){
+    b.addEventListener('click',function(){enCat=+b.dataset.lesson;genEn()});
+  });
+  $('lessonQuizBtn').addEventListener('click',function(){lessonQuiz(0,0)});
+}
+function lessonQuiz(n,score){
+  var cat=ENGRADES[enGrade].cats[enCat],box=$('lessonQuizBox');
+  if(n>=5){
+    var pass=score>=4;
+    if(pass)markDone(enGrade+'-'+enCat);
+    box.innerHTML='<div class="label">'+(pass?'🎉 过关了！得到一颗星星 ⭐':'差一点，再学一遍本课卡片再来')+'（答对 '+score+' / 5）</div>';
+    renderLessonsKeep(box.innerHTML);
+    return;
+  }
+  var items=cat.items,target=items[Math.floor(Math.random()*items.length)],opts=[target];
+  while(opts.length<Math.min(4,items.length)){
+    var c=items[Math.floor(Math.random()*items.length)];
+    if(opts.indexOf(c)<0)opts.push(c);
+  }
+  opts.sort(function(){return Math.random()-0.5});
+  var html='<div class="label">第 '+(n+1)+' 题 / 共5题，听声音选意思（每题4个选项，选1个）</div>';
+  html+='<div class="row"><button class="btn" id="lqPlay">🔊 再听一遍</button></div><div class="wgrid">';
+  opts.forEach(function(o){html+='<button class="wcard lqopt" data-zh="'+o[1].replace(/"/g,'')+'"><span class="en" style="font-size:19px">'+o[1].replace(/^[A-Za-z][A-Za-z ]+ /,'')+'</span></button>'});
+  html+='</div><div class="tip" id="lqTip"></div>';
+  box.innerHTML=html;
+  $('lqPlay').addEventListener('click',function(){speakEn(sayText(cat,target),false)});
+  box.querySelectorAll('.lqopt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.zh===target[1];
+      $('lqTip').textContent=ok?'✅ 答对了！':'❌ 不对，正确答案：'+target[0]+' = '+target[1];
+      b.style.background=ok?'#dcfce7':'#fee2e2';
+      box.querySelectorAll('.lqopt').forEach(function(x){x.disabled=true});
+      var nb=document.createElement('button');nb.className='btn';nb.textContent=n>=4?'看结果':'下一题';
+      nb.style.marginTop='10px';
+      nb.addEventListener('click',function(){lessonQuiz(n+1,score+(ok?1:0))});
+      box.appendChild(nb);
+    });
+  });
+  speakEn(sayText(cat,target),false);
+}
+function renderLessonsKeep(msg){
+  renderLessons();
+  var b=$('lessonQuizBox');if(b)b.innerHTML=msg;
+}
+document.querySelectorAll('#enMode button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#enMode button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');enMode=b.dataset.v;renderLessons();
+  });
+});
+var _genEn=genEn;
+genEn=function(){_genEn();renderLessons()};
+
+genEn();
+</script>
+</body>
+</html>
